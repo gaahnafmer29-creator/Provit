@@ -477,6 +477,32 @@
             } catch (e) {}
         }
 
+        function resetCartAndCustomerAfterCheckout() {
+            cart = [];
+            saveCartToStorage();
+            updateCartUI();
+
+            selectedLocation = null;
+            pickerDraft = null;
+            try {
+                localStorage.removeItem(STORAGE_KEYS.CUSTOMER);
+                localStorage.removeItem(STORAGE_KEYS.LOCATION);
+            } catch (e) {}
+
+            ['cust-name', 'cust-phone', 'cust-address', 'order-note', 'map-detail'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+
+            setText('location-status', 'Belum ada titik lokasi dipilih.');
+            const previewLink = document.getElementById('gmaps-preview-link');
+            if (previewLink) {
+                previewLink.href = '#';
+                previewLink.classList.add('hidden');
+                previewLink.classList.remove('inline-flex');
+            }
+        }
+
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             if (!container) return;
@@ -606,7 +632,6 @@
         function addWeeklyBundle() {
             addToCart('dada-fillet-100', 7, false, weeklyFlavor);
             showToast(`Stok 7 Hari (${weeklyFlavor}) masuk keranjang!`);
-            toggleCartDrawer(true);
         }
 
         // Keranjang Belanja (dipisah berdasarkan ukuran & varian rasa)
@@ -1129,6 +1154,8 @@
 
             const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
             window.open(waUrl, '_blank', 'noopener,noreferrer');
+            resetCartAndCustomerAfterCheckout();
+            showToast('Pesanan dikirim ke WhatsApp & keranjang di-reset.');
         }
 
         window.addEventListener('storage', e => {
