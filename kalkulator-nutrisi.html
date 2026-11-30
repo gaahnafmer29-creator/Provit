@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Nutrisi & Protein Harian — Provit</title>
-    <meta name="description" content="Hitung BMI, kebutuhan kalori & target protein harianmu, lalu dapatkan rekomendasi porsi dada ayam fillet kemasan presisi 100g, 150g & 200g.">
-    <meta name="keywords" content="kalkulator protein harian, kalkulator BMI, kebutuhan protein harian, dada ayam fillet, Provit">
+    <title>Kalkulator Nutrisi & Rekomendasi Protein — Provit</title>
+    <meta name="description" content="Hitung kebutuhan protein, kalori & berat badan idealmu, lalu atur porsi dada ayam fillet presisi 100g, 150g & 200g dari Provit.">
+    <meta name="keywords" content="kalkulator nutrisi, kebutuhan protein harian, kalkulator kalori, dada ayam fillet, diet sehat, Provit">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://gaahnafmer29-creator.github.io/Provit/kalkulator-nutrisi.html">
+    <link rel="canonical" href="https://provit.web.id/kalkulator-nutrisi.html">
     <link rel="icon" href="logo.png">
 
-    <!-- Open Graph (WhatsApp & Social Media) -->
-    <meta property="og:title" content="Kalkulator Nutrisi & Protein Harian — Provit">
-    <meta property="og:description" content="Hitung BMI, kalori & target protein harianmu, lalu dapatkan rekomendasi porsi dada ayam fillet Provit.">
-    <meta property="og:url" content="https://gaahnafmer29-creator.github.io/Provit/kalkulator-nutrisi.html">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Kalkulator Nutrisi & Rekomendasi Protein — Provit">
+    <meta property="og:description" content="Hitung kebutuhan protein, kalori & berat badan idealmu, lalu atur porsi dada ayam fillet Provit.">
+    <meta property="og:url" content="https://provit.web.id/kalkulator-nutrisi.html">
     <meta property="og:type" content="website">
 
     <!-- Tailwind CSS -->
@@ -22,12 +22,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Leaflet JS (Engine peta dengan tile layer resmi Google Maps) -->
+    <!-- Leaflet JS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -41,7 +41,6 @@
         }
     </script>
     <style>
-        /* Transisi halaman dan animasi halus */
         body {
             background-color: #eff6ff;
             color: #0f172a;
@@ -60,7 +59,6 @@
                 transform: translateY(0);
             }
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -74,11 +72,38 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-        /* Penyesuaian atribusi peta */
         .leaflet-control-attribution {
             font-size: 10px !important;
             background: rgba(255, 255, 255, 0.85) !important;
             border-top-left-radius: 8px;
+        }
+        input[type="range"].provit-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 7px;
+            border-radius: 9999px;
+            background: #dbeafe;
+            outline: none;
+        }
+        input[type="range"].provit-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: #2563eb;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+            cursor: pointer;
+        }
+        input[type="range"].provit-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: #2563eb;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+            cursor: pointer;
         }
     </style>
 </head>
@@ -90,7 +115,6 @@
     <!-- ==================== HEADER ==================== -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-blue-200/80 shadow-sm">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-            <!-- Logo Brand -->
             <a href="index.html" class="flex items-center gap-2.5 text-left group focus:outline-none">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center text-white shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform">
                     <i data-lucide="flame" class="w-6 h-6 text-sky-300 fill-sky-300"></i>
@@ -102,7 +126,6 @@
                 </div>
             </a>
 
-            <!-- Kontrol Kanan: Tombol Kembali + Tombol Keranjang -->
             <div class="flex items-center gap-2.5">
                 <a href="index.html" id="header-back-btn" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 px-3.5 py-2.5 rounded-2xl font-semibold text-xs sm:text-sm transition-all">
                     <i data-lucide="arrow-left" class="w-4 h-4"></i>
@@ -121,199 +144,179 @@
     <!-- ==================== AREA KONTEN UTAMA ==================== -->
     <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8 sm:pb-12">
 
-        <!-- =========================================================
-             HALAMAN 3: KALKULATOR NUTRISI
-             ========================================================= -->
-        <section id="view-calculator" class="page-view space-y-6">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-sky-800 bg-sky-100 px-3 py-1 rounded-full">Analisa Tubuh & Protein</span>
-            </div>
+        <section id="view-calculator" class="page-view grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Form Data Tubuh -->
-                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-blue-200/80 shadow-sm space-y-5">
+            <!-- Kolom Kiri: Kalkulator Nutrisi & Data Tubuh -->
+            <form id="nutrition-form" onsubmit="handleCalculateNutrition(event)" class="lg:col-span-5 bg-white rounded-3xl p-6 border border-blue-200/80 shadow-sm space-y-5">
+                <div class="space-y-1">
+                    <h1 class="font-display font-extrabold text-2xl text-slate-900">Kalkulator Nutrisi</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Masukkan data tubuhmu untuk menghitung kebutuhan protein harian, kalori, serta porsi dada ayam fillet.
+                    </p>
+                </div>
+
+                <!-- Jenis Kelamin (Pria / Wanita) -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="btn-gender-male" onclick="setGender('male')" class="py-3 px-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-blue-800 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="user" class="w-4 h-4"></i> Pria
+                    </button>
+                    <button type="button" id="btn-gender-female" onclick="setGender('female')" class="py-3 px-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-bold text-sm flex items-center justify-center gap-2 hover:border-slate-300 transition-all">
+                        <i data-lucide="user" class="w-4 h-4"></i> Wanita
+                    </button>
+                </div>
+
+                <!-- Usia, Berat & Tinggi -->
+                <div class="grid grid-cols-3 gap-3">
                     <div>
-                        <h1 class="font-display font-extrabold text-2xl text-slate-900">Kalkulator Nutrisi</h1>
-                        <p class="text-sm text-slate-500 mt-1">Masukkan data tubuhmu untuk menghitung kebutuhan protein & rekomendasi porsi dada ayam.</p>
+                        <label for="calc-age" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Usia (thn)</label>
+                        <input type="number" id="calc-age" min="12" max="100" value="25" oninput="calculateNutrition()" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-blue-200 text-sm font-bold text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white">
                     </div>
-
-                    <form id="nutrition-form" onsubmit="event.preventDefault();" oninput="calculateNutrition();" onchange="calculateNutrition();" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Jenis Kelamin</label>
-                            <div class="grid grid-cols-2 gap-3">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="gender" value="male" checked class="peer sr-only">
-                                    <div class="text-center py-3 px-4 rounded-2xl border-2 border-blue-200 font-bold text-sm text-slate-600 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-800 transition-all">
-                                        ♂ Pria
-                                    </div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="gender" value="female" class="peer sr-only">
-                                    <div class="text-center py-3 px-4 rounded-2xl border-2 border-blue-200 font-bold text-sm text-slate-600 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-800 transition-all">
-                                        ♀ Wanita
-                                    </div>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-3 gap-3">
-                            <div>
-                                <label for="input-age" class="block text-xs font-bold text-slate-600 mb-1.5">Usia (thn)</label>
-                                <input type="number" id="input-age" value="25" min="12" max="90" required class="w-full px-3.5 py-3 rounded-2xl bg-slate-50 border border-blue-200 font-bold text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white transition-all">
-                            </div>
-                            <div>
-                                <label for="input-weight" class="block text-xs font-bold text-slate-600 mb-1.5">Berat (kg)</label>
-                                <input type="number" id="input-weight" value="65" min="30" max="250" step="0.5" required class="w-full px-3.5 py-3 rounded-2xl bg-slate-50 border border-blue-200 font-bold text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white transition-all">
-                            </div>
-                            <div>
-                                <label for="input-height" class="block text-xs font-bold text-slate-600 mb-1.5">Tinggi (cm)</label>
-                                <input type="number" id="input-height" value="170" min="100" max="230" required class="w-full px-3.5 py-3 rounded-2xl bg-slate-50 border border-blue-200 font-bold text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white transition-all">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="input-activity" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Aktivitas Fisik</label>
-                            <select id="input-activity" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-blue-200 font-semibold text-sm text-slate-800 focus:outline-none focus:border-blue-500 focus:bg-white transition-all">
-                                <option value="1.2">Sangat Jarang (Minim olahraga / kerja duduk)</option>
-                                <option value="1.375">Ringan (Olahraga 1–3 hari/minggu)</option>
-                                <option value="1.55" selected>Sedang (Olahraga / gym 3–5 hari/minggu)</option>
-                                <option value="1.725">Berat (Latihan intensif 6–7 hari/minggu)</option>
-                                <option value="1.9">Sangat Berat (Atlet / kerja fisik berat)</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Target Kamu</label>
-                            <div class="grid grid-cols-3 gap-2.5">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="goal" value="cut" class="peer sr-only">
-                                    <div class="text-center py-3 px-2 rounded-2xl border-2 border-blue-200 font-bold text-xs sm:text-sm text-slate-600 peer-checked:border-sky-500 peer-checked:bg-sky-50 peer-checked:text-sky-800 transition-all">
-                                        Turun BB
-                                    </div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="goal" value="maintain" checked class="peer sr-only">
-                                    <div class="text-center py-3 px-2 rounded-2xl border-2 border-blue-200 font-bold text-xs sm:text-sm text-slate-600 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-800 transition-all">
-                                        Jaga BB
-                                    </div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="goal" value="bulk" class="peer sr-only">
-                                    <div class="text-center py-3 px-2 rounded-2xl border-2 border-blue-200 font-bold text-xs sm:text-sm text-slate-600 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-800 transition-all">
-                                        Naik BB / Otot
-                                    </div>
-                                </label>
-                            </div>
-                        </div>
-                    </form>
+                    <div>
+                        <label for="calc-weight" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Berat (kg)</label>
+                        <input type="number" id="calc-weight" min="30" max="250" step="0.5" value="65" oninput="calculateNutrition()" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-blue-200 text-sm font-bold text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white">
+                    </div>
+                    <div>
+                        <label for="calc-height" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tinggi (cm)</label>
+                        <input type="number" id="calc-height" min="120" max="230" value="170" oninput="calculateNutrition()" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-blue-200 text-sm font-bold text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white">
+                    </div>
                 </div>
 
-                <!-- Hasil Analisa & Rekomendasi -->
-                <div class="lg:col-span-6 space-y-5">
-                    <div class="bg-gradient-to-br from-blue-900 to-blue-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
-                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Analisa Berdasarkan Data</span>
-                                <h2 class="font-display font-bold text-xl mt-0.5">Target Nutrisi Harianmu</h2>
-                            </div>
-                            <div id="bmi-badge" class="bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-bold px-3 py-1.5 rounded-xl">
-                                BMI: 22.5 (Ideal)
-                            </div>
-                        </div>
+                <!-- Aktivitas Fisik -->
+                <div>
+                    <label for="calc-activity" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Aktivitas Fisik</label>
+                    <select id="calc-activity" onchange="calculateNutrition()" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-blue-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white">
+                        <option value="1.2">Jarang (Hampir tidak olahraga)</option>
+                        <option value="1.375">Ringan (Olahraga 1–2 hari/minggu)</option>
+                        <option value="1.55" selected>Sedang (Olahraga / gym 3–5 hari/minggu)</option>
+                        <option value="1.725">Berat (Latihan intensif 6–7 hari/minggu)</option>
+                        <option value="1.9">Sangat berat (Atlet / fisik intensif)</option>
+                    </select>
+                </div>
 
-                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 flex items-center justify-between">
-                            <div>
-                                <p class="text-xs font-medium text-blue-200">Target Protein Harian</p>
-                                <p class="font-display font-extrabold text-3xl sm:text-4xl text-sky-400 mt-1">
-                                    <span id="res-protein">111</span> <span class="text-lg font-bold text-white">Gram / hari</span>
-                                </p>
-                            </div>
-                            <div class="w-14 h-14 rounded-2xl bg-sky-400/20 text-sky-300 flex items-center justify-center">
-                                <i data-lucide="dumbbell" class="w-7 h-7"></i>
-                            </div>
-                        </div>
+                <!-- Target Kamu -->
+                <div class="space-y-2">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Target Kamu</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" id="btn-goal-lose" onclick="setGoal('lose')" class="py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs hover:border-blue-300 transition-all">
+                            Turun BB
+                        </button>
+                        <button type="button" id="btn-goal-maintain" onclick="setGoal('maintain')" class="py-2.5 px-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 font-bold text-xs transition-all">
+                            Jaga BB
+                        </button>
+                        <button type="button" id="btn-goal-gain" onclick="setGoal('gain')" class="py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs hover:border-blue-300 transition-all">
+                            Naik BB / Otot
+                        </button>
+                    </div>
+                </div>
+            </form>
 
-                        <div class="grid grid-cols-2 gap-3 text-sm">
-                            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
-                                <p class="text-xs text-blue-200/80">Kebutuhan Kalori</p>
-                                <p class="font-display font-bold text-lg sm:text-xl mt-0.5"><span id="res-calories">2.280</span> <span class="text-xs font-normal text-blue-200">kkal/hari</span></p>
-                            </div>
-                            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
-                                <p class="text-xs text-blue-200/80">Berat Badan Ideal</p>
-                                <p class="font-display font-bold text-lg sm:text-xl mt-0.5"><span id="res-ideal-weight">54 - 72</span> <span class="text-xs font-normal text-blue-200">kg</span></p>
-                            </div>
-                        </div>
-
-                        <div class="bg-white text-slate-900 rounded-2xl p-6 space-y-5 shadow-md">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="space-y-1">
-                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 block">Atur Porsi Dada Ayam / Hari</span>
-                                    <h3 id="rec-title" class="font-display font-bold text-base sm:text-lg text-slate-900">
-                                        2x Dada Fillet 150g / hari
-                                    </h3>
-                                </div>
-                            </div>
-
-                            <!-- Pengatur Persentase Suplai dari Dada Ayam (1% - 100%) -->
-                            <div class="bg-slate-50 border border-blue-200/80 rounded-2xl p-3.5 space-y-2">
-                                <div class="flex items-center justify-between text-xs">
-                                    <label for="chicken-supply-pct" class="font-bold text-slate-700">Disuplai dari Dada Ayam</label>
-                                    <span class="font-extrabold text-blue-700">
-                                        <span id="chicken-supply-pct-label">65</span>% (<span id="chicken-supply-grams-label">72</span>g protein)
-                                    </span>
-                                </div>
-                                <input type="range" id="chicken-supply-pct" min="1" max="100" value="65" oninput="onChickenSupplyPctChange(this.value)" class="w-full accent-blue-600 cursor-pointer">
-                                <div class="flex justify-between text-[10px] font-semibold text-slate-400">
-                                    <span>1%</span>
-                                    <span>25%</span>
-                                    <span>50%</span>
-                                    <span>75%</span>
-                                    <span>100%</span>
-                                </div>
-                            </div>
-
-                            <!-- Ringkasan Protein & Estimasi Harga Harian -->
-                            <div class="bg-blue-50/80 border border-blue-100 rounded-xl p-3 space-y-1">
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="font-semibold text-slate-600">Total Protein Dada Ayam:</span>
-                                    <span id="rec-protein-summary" class="font-extrabold text-blue-700">93g (84% target)</span>
-                                </div>
-                                <p id="rec-subtitle" class="text-[11px] text-slate-500 leading-relaxed">
-                                    Varian Ayam Ketumbar • Estimasi LE 130 / hari
-                                </p>
-                            </div>
-
-                            <!-- Pilihan Varian Rasa untuk Paket -->
-                            <div class="pt-3 border-t border-blue-100 space-y-2">
-                                <label class="block text-xs font-bold text-slate-600">Pilih Varian Rasa:</label>
-                                <div id="calc-flavor-group" class="grid grid-cols-3 gap-2"></div>
-                            </div>
-
-                            <div class="pt-3 border-t border-blue-100 space-y-3">
-                                <label class="block text-xs font-bold text-slate-600">Pilih Durasi Stok ke Keranjang:</label>
-                                <div class="grid grid-cols-3 gap-2.5">
-                                    <button type="button" onclick="setCalcDuration(1)" id="dur-btn-1" class="dur-btn py-2.5 px-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 font-bold text-xs sm:text-sm transition-all">
-                                        Stok 1 Hari
-                                    </button>
-                                    <button type="button" onclick="setCalcDuration(3)" id="dur-btn-3" class="dur-btn py-2.5 px-2 rounded-xl border-2 border-blue-200 bg-white text-slate-600 font-bold text-xs sm:text-sm transition-all">
-                                        Stok 3 Hari
-                                    </button>
-                                    <button type="button" onclick="setCalcDuration(7)" id="dur-btn-7" class="dur-btn py-2.5 px-2 rounded-xl border-2 border-blue-200 bg-white text-slate-600 font-bold text-xs sm:text-sm transition-all">
-                                        Stok 1 Minggu
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="pt-1">
-                                <button type="button" id="rec-cta-btn" onclick="addRecommendedToCart()" class="w-full bg-sky-500 hover:bg-sky-400 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed active:scale-[0.99] text-slate-950 font-display font-bold text-sm py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all">
-                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-                                    <span id="rec-cta-text">Masukkan Paket 1 Hari ke Keranjang</span>
-                                </button>
-                            </div>
+            <!-- Kolom Kanan: Target Protein Harian & Atur Porsi Dada Ayam -->
+            <div class="lg:col-span-7 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-blue-950/15 space-y-5">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300 block">Target Protein Harian</span>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <span id="res-protein" class="font-display font-extrabold text-4xl sm:text-5xl text-white leading-none">111</span>
+                            <span class="text-sm font-semibold text-blue-100">Gram / hari</span>
                         </div>
                     </div>
+                    <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-sky-300 shrink-0">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-blue-950/50 border border-white/10 rounded-2xl p-3.5">
+                        <span class="text-[11px] font-medium text-blue-200 block">Kebutuhan Kalori</span>
+                        <div class="mt-1">
+                            <span id="res-calories" class="font-display font-extrabold text-lg sm:text-xl text-white">2.468</span>
+                            <span class="text-xs text-blue-200">kkal/hari</span>
+                        </div>
+                    </div>
+                    <div class="bg-blue-950/50 border border-white/10 rounded-2xl p-3.5">
+                        <span class="text-[11px] font-medium text-blue-200 block">Berat Badan Ideal</span>
+                        <div class="mt-1">
+                            <span id="res-ideal-weight" class="font-display font-extrabold text-lg sm:text-xl text-white">53 – 72</span>
+                            <span class="text-xs text-blue-200">kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white text-slate-900 rounded-2xl p-5 space-y-4 shadow-md">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block">Atur Porsi Dada Ayam / Hari</span>
+                            <h2 id="rec-portion-heading" class="font-display font-extrabold text-lg sm:text-xl text-slate-900 mt-0.5">
+                                Dada Fillet 1× 200g / hari
+                            </h2>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="adjustSupplyPercent(-5)" aria-label="Kurangi 5% suplai dada ayam" class="px-2.5 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center transition-colors">
+                                -5%
+                            </button>
+                            <button type="button" onclick="adjustSupplyPercent(5)" aria-label="Tambah 5% suplai dada ayam" class="px-2.5 h-8 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center transition-colors">
+                                +5%
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Slider Suplai dari Dada Ayam (1% - 100% Fleksibel) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-semibold text-slate-600">Disuplai dari Dada Ayam</span>
+                            <span id="slider-supply-summary" class="font-extrabold text-blue-700">56% (62g protein)</span>
+                        </div>
+                        <input type="range" id="protein-supply-slider" min="1" max="100" step="1" value="56" oninput="onSupplySliderChange(this.value)" class="w-full provit-slider">
+                        <div class="flex justify-between text-[10px] font-semibold text-slate-400">
+                            <span>1%</span>
+                            <span>25%</span>
+                            <span>50%</span>
+                            <span>75%</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50/80 border border-blue-100 rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-600 block">Total Protein Dada Ayam:</span>
+                            <span id="rec-flavor-cost-sub" class="text-[11px] text-slate-500 block mt-0.5">
+                                Varian Ayam Ketumbar • Estimasi LE 85 / hari
+                            </span>
+                        </div>
+                        <div class="text-right">
+                            <span id="rec-daily-protein-summary" class="font-display font-extrabold text-sm text-blue-700">
+                                62g (56% target)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-slate-700 block">Pilih Varian Rasa:</span>
+                        <div id="calc-flavor-group" class="grid grid-cols-3 gap-2"></div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-slate-700 block">Pilih Durasi Stok ke Keranjang:</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" id="btn-dur-1" onclick="setCalcDuration(1)" class="py-2.5 px-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 font-bold text-xs transition-all">
+                                Stok 1 Hari
+                            </button>
+                            <button type="button" id="btn-dur-3" onclick="setCalcDuration(3)" class="py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs hover:border-blue-300 transition-all">
+                                Stok 3 Hari
+                            </button>
+                            <button type="button" id="btn-dur-7" onclick="setCalcDuration(7)" class="py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs hover:border-blue-300 transition-all">
+                                Stok 1 Minggu
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="addRecommendedToCart()" class="w-full bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 font-display font-extrabold text-sm py-3.5 px-5 rounded-2xl shadow-md flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        <span id="rec-add-btn-text">Masukkan Paket 1 Hari ke Keranjang</span>
+                    </button>
                 </div>
             </div>
+
         </section>
 
     </main>
@@ -328,7 +331,6 @@
     <!-- ==================== CART OVERLAY & SLIDE-OVER DRAWER ==================== -->
     <div id="cart-overlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden transition-opacity"></div>
     <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
-        <!-- Drawer Header -->
         <div class="px-5 py-4 border-b border-blue-200 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
@@ -344,11 +346,9 @@
             </button>
         </div>
 
-        <!-- Drawer Body -->
         <div class="flex-1 overflow-y-auto p-5 space-y-5">
             <div id="cart-items-container" class="space-y-3"></div>
 
-            <!-- Form Data Customer & Lokasi Google Maps -->
             <div class="pt-4 border-t border-blue-200 space-y-3.5">
                 <h3 class="font-display font-bold text-sm text-slate-900">Data Customer & Pengiriman</h3>
 
@@ -367,7 +367,6 @@
                     <textarea id="cust-address" rows="2" placeholder="Jalan, nomor bangunan, lantai, distrik, kota..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-blue-200 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white"></textarea>
                 </div>
 
-                <!-- Lokasi Pengantaran (Google Maps) -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between">
                         <label class="block text-xs font-bold text-slate-600">Lokasi Pengantaran (Google Maps) *</label>
@@ -390,7 +389,6 @@
             </div>
         </div>
 
-        <!-- Drawer Footer -->
         <div class="p-5 border-t border-blue-200 bg-slate-50 space-y-4">
             <div class="space-y-1.5 text-xs">
                 <div class="flex justify-between text-slate-600">
@@ -439,7 +437,6 @@
             <div class="relative flex-1 min-h-[360px]">
                 <div id="map-picker" class="absolute inset-0"></div>
 
-                <!-- Pin Tengah dengan Bubble Nama Jalan -->
                 <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center z-[1000] -mt-12">
                     <div id="pin-bubble" class="mb-1.5 bg-slate-900/95 text-white px-3.5 py-2 rounded-2xl shadow-xl border border-white/15 text-center max-w-[240px]">
                         <span id="pin-bubble-label" class="text-[10px] font-bold uppercase tracking-wider text-sky-400 block leading-tight">Titik pengantaran</span>
@@ -454,7 +451,6 @@
                     <div class="w-1 h-2.5 bg-slate-900 rounded-b-full -mt-0.5"></div>
                 </div>
 
-                <!-- Switcher Mode Google Maps (Peta / Satelit) -->
                 <div id="map-layer-switcher" class="absolute top-3 right-3 z-[1000] bg-white rounded-xl shadow-md border border-blue-200 overflow-hidden flex text-xs font-bold transition-all">
                     <button type="button" id="btn-layer-roadmap" onclick="setGoogleMapLayer('roadmap')" class="px-3 py-2 bg-blue-600 text-white transition-colors">
                         Peta
@@ -464,7 +460,6 @@
                     </button>
                 </div>
 
-                <!-- Kotak Kuning: Pemberitahuan Aktifkan Lokasi Anda atau Pilih Manual -->
                 <div id="gps-banner-box" class="hidden absolute top-3 left-3 right-3 z-[1001] bg-amber-500 text-slate-950 rounded-2xl p-3.5 shadow-xl flex items-center justify-between gap-3">
                     <div class="flex items-start gap-2.5">
                         <span class="w-8 h-8 rounded-xl bg-slate-950/15 flex items-center justify-center shrink-0 mt-0.5">
@@ -480,12 +475,10 @@
                     </button>
                 </div>
 
-                <!-- Tombol Panah Lokasi Saya di Pojok Kanan Bawah -->
                 <button type="button" onclick="requestAndCenterGPS(false)" aria-label="Ke lokasi saya" class="absolute bottom-24 right-3 z-[1000] w-11 h-11 rounded-full bg-white shadow-lg border border-blue-200 text-blue-600 flex items-center justify-center hover:bg-blue-50 active:scale-95 transition-all">
                     <i data-lucide="navigation" class="w-5 h-5 fill-blue-600/15"></i>
                 </button>
 
-                <!-- Kartu Info Alamat Lengkap di Bawah Peta -->
                 <div class="absolute bottom-3 left-3 right-3 z-[1000] bg-white/95 backdrop-blur-md rounded-xl shadow-lg p-3 border border-blue-100">
                     <div class="flex items-center justify-between gap-2">
                         <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Alamat Titik Terpilih</p>
@@ -507,15 +500,11 @@
     <!-- ==================== JAVASCRIPT ==================== -->
     <script>
         const WHATSAPP_NUMBER = '201507035950';
-        const DURATION_OPTIONS = [1, 3, 7];
         const STORAGE_KEYS = {
             CART: 'provit_cart_v1',
             CUSTOMER: 'provit_customer_v1',
             LOCATION: 'provit_location_v1'
         };
-
-        const DURATION_BTN_ACTIVE = 'dur-btn py-2.5 px-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 font-bold text-xs sm:text-sm transition-all';
-        const DURATION_BTN_IDLE = 'dur-btn py-2.5 px-2 rounded-xl border-2 border-blue-200 bg-white text-slate-600 font-bold text-xs sm:text-sm transition-all';
 
         const EMPTY_CART_HTML = `
             <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
@@ -532,7 +521,6 @@
             </div>
         `;
 
-        // Varian rasa & katalog ukuran dada ayam fillet
         const FLAVORS = ['Ayam Ketumbar', 'Ayam Bawang', 'Ayam Rempah'];
 
         const PRODUCTS = [
@@ -571,13 +559,16 @@
             }
         ];
 
-        // State aplikasi
         let selectedFlavor = FLAVORS[0];
+        let calcGender = 'male';
+        let calcGoal = 'maintain';
         let calcDurationDays = 1;
-        let lastTargetProtein = 111;
-        let chickenSupplyPct = 65;
-        let calcPlanMap = { 'dada-fillet-100': 0, 'dada-fillet-150': 2, 'dada-fillet-200': 0 };
-        let recommendedItems = [{ productId: 'dada-fillet-150', qty: 2 }];
+        let selectedSupplyPct = 56;
+        let recommendedOrder = {
+            items: [{ productId: 'dada-fillet-200', dailyQty: 1 }],
+            durationDays: 1,
+            flavor: FLAVORS[0]
+        };
         let cart = [];
 
         const findProduct = id => PRODUCTS.find(p => p.id === id);
@@ -589,17 +580,6 @@
 
         function formatPrice(amount) {
             return 'LE ' + Number(amount || 0).toLocaleString('en-US');
-        }
-
-        function durationLabel(days) {
-            if (days === 1) return '1 Hari';
-            if (days === 3) return '3 Hari';
-            return '1 Minggu';
-        }
-
-        function readNumber(id, fallback, min, max) {
-            const value = parseFloat(document.getElementById(id)?.value) || fallback;
-            return Math.max(min, Math.min(max, value));
         }
 
         function saveCartToStorage() {
@@ -652,6 +632,32 @@
             } catch (e) {}
         }
 
+        function resetCartAndCustomerAfterCheckout() {
+            cart = [];
+            saveCartToStorage();
+            updateCartUI();
+
+            selectedLocation = null;
+            pickerDraft = null;
+            try {
+                localStorage.removeItem(STORAGE_KEYS.CUSTOMER);
+                localStorage.removeItem(STORAGE_KEYS.LOCATION);
+            } catch (e) {}
+
+            ['cust-name', 'cust-phone', 'cust-address', 'order-note', 'map-detail'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+
+            setText('location-status', 'Belum ada titik lokasi dipilih.');
+            const previewLink = document.getElementById('gmaps-preview-link');
+            if (previewLink) {
+                previewLink.href = '#';
+                previewLink.classList.add('hidden');
+                previewLink.classList.remove('inline-flex');
+            }
+        }
+
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             if (!container) return;
@@ -674,174 +680,205 @@
             }, 3200);
         }
 
-        // Kalkulator Nutrisi
-        function calculateNutrition(keepCustom = false) {
-            const gender = document.querySelector('input[name="gender"]:checked')?.value ?? 'male';
-            const goal = document.querySelector('input[name="goal"]:checked')?.value ?? 'maintain';
+        // ==================== KALKULATOR NUTRISI ====================
+        const GENDER_ACTIVE = 'py-3 px-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-blue-800 font-bold text-sm flex items-center justify-center gap-2 transition-all';
+        const GENDER_INACTIVE = 'py-3 px-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-bold text-sm flex items-center justify-center gap-2 hover:border-slate-300 transition-all';
+        const PILL_ACTIVE = 'py-2.5 px-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 font-bold text-xs transition-all';
+        const PILL_INACTIVE = 'py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs hover:border-blue-300 transition-all';
 
-            const age = readNumber('input-age', 25, 12, 90);
-            const weight = readNumber('input-weight', 65, 30, 250);
-            const height = readNumber('input-height', 170, 100, 230);
-            const activity = parseFloat(document.getElementById('input-activity')?.value) || 1.55;
-
-            const bmr = 10 * weight + 6.25 * height - 5 * age + (gender === 'male' ? 5 : -161);
-            let calories = bmr * activity;
-            let proteinFactor = 1.7;
-
-            if (goal === 'cut') {
-                calories *= 0.82;
-                proteinFactor = 2.0;
-            } else if (goal === 'bulk') {
-                calories *= 1.15;
-                proteinFactor = 1.9;
-            }
-
-            const targetProtein = Math.round(weight * proteinFactor);
-            const targetCalories = Math.round(calories);
-            lastTargetProtein = targetProtein;
-
-            const heightM = height / 100;
-            const bmi = +(weight / (heightM * heightM)).toFixed(1);
-            const bmiStatus = bmi < 18.5 ? 'Kurang'
-                : bmi < 25 ? 'Ideal'
-                : bmi < 30 ? 'Berlebih'
-                : 'Obesitas';
-            const minIdeal = Math.round(18.5 * heightM * heightM);
-            const maxIdeal = Math.round(24.9 * heightM * heightM);
-
-            setText('res-protein', targetProtein);
-            setText('res-calories', targetCalories.toLocaleString('id-ID'));
-            setText('res-ideal-weight', `${minIdeal} - ${maxIdeal}`);
-            setText('bmi-badge', `BMI: ${bmi} (${bmiStatus})`);
-
-            const desiredChickenProtein = Math.max(1, Math.round((targetProtein * chickenSupplyPct) / 100));
-            setText('chicken-supply-pct-label', chickenSupplyPct);
-            setText('chicken-supply-grams-label', desiredChickenProtein);
-
-            if (!keepCustom) {
-                let remaining = desiredChickenProtein;
-                const planMap = { 'dada-fillet-200': 0, 'dada-fillet-150': 0, 'dada-fillet-100': 0 };
-
-                while (remaining >= 54) {
-                    planMap['dada-fillet-200'] += 1;
-                    remaining -= 62;
-                }
-                if (remaining >= 39) {
-                    planMap['dada-fillet-150'] += 1;
-                    remaining -= 46.5;
-                } else if (remaining >= 16) {
-                    planMap['dada-fillet-100'] += 1;
-                    remaining -= 31;
-                }
-
-                if (planMap['dada-fillet-200'] === 0 && planMap['dada-fillet-150'] === 0 && planMap['dada-fillet-100'] === 0) {
-                    planMap['dada-fillet-100'] = 1;
-                }
-                calcPlanMap = planMap;
-            }
-
-            updateCalcPlanUI();
+        function durationLabel(days) {
+            return `${days} Hari`;
         }
 
-        function onChickenSupplyPctChange(val) {
-            const parsed = Math.max(1, Math.min(100, parseInt(val, 10) || 1));
-            chickenSupplyPct = parsed;
-            const slider = document.getElementById('chicken-supply-pct');
-            if (slider && Number(slider.value) !== parsed) {
-                slider.value = parsed;
-            }
-            calculateNutrition(false);
+        function setGender(gender) {
+            calcGender = gender;
+            document.getElementById('btn-gender-male').className = gender === 'male' ? GENDER_ACTIVE : GENDER_INACTIVE;
+            document.getElementById('btn-gender-female').className = gender === 'female' ? GENDER_ACTIVE : GENDER_INACTIVE;
+            calculateNutrition();
         }
 
-        function adjustCalcPack(productId, delta) {
-            const nextQty = Math.max(0, Math.min(20, (calcPlanMap[productId] || 0) + delta));
-            calcPlanMap[productId] = nextQty;
-            updateCalcPlanUI();
-        }
-
-        function resetCalcCustomPlan() {
-            chickenSupplyPct = 65;
-            const slider = document.getElementById('chicken-supply-pct');
-            if (slider) slider.value = 65;
-            calculateNutrition(false);
-            showToast('Dikembalikan ke porsi rekomendasi otomatis');
-        }
-
-        function updateCalcPlanUI() {
-            recommendedItems = PRODUCTS
-                .map(p => ({ productId: p.id, qty: calcPlanMap[p.id] || 0 }))
-                .filter(item => item.qty > 0);
-
-            const suppliedProtein = +recommendedItems.reduce((sum, item) => sum + findProduct(item.productId).protein * item.qty, 0).toFixed(1);
-            const dailyCost = recommendedItems.reduce((sum, item) => sum + findProduct(item.productId).price * item.qty, 0);
-            const coveragePct = Math.round((suppliedProtein / Math.max(1, lastTargetProtein)) * 100);
-            const desiredGrams = Math.max(1, Math.round((lastTargetProtein * chickenSupplyPct) / 100));
-
-            setText('chicken-supply-pct-label', chickenSupplyPct);
-            setText('chicken-supply-grams-label', desiredGrams);
-
-            const ctaBtn = document.getElementById('rec-cta-btn');
-            if (recommendedItems.length === 0) {
-                setText('rec-title', 'Belum ada porsi dipilih');
-                setText('rec-protein-summary', `0g (0% target)`);
-                setText('rec-subtitle', 'Tambahkan minimal 1 pack ukuran 100g, 150g, atau 200g di atas.');
-                if (ctaBtn) ctaBtn.disabled = true;
-            } else {
-                const titleParts = recommendedItems.map(item => `${item.qty}x ${findProduct(item.productId).weight}g`);
-                setText('rec-title', `Dada Fillet ${titleParts.join(' + ')} / hari`);
-                setText('rec-protein-summary', `${suppliedProtein}g (${coveragePct}% target)`);
-                setText('rec-subtitle', `Varian ${selectedFlavor} • Estimasi ${formatPrice(dailyCost)} / hari`);
-                if (ctaBtn) ctaBtn.disabled = false;
-            }
-
-            renderFlavorSelectors();
-            updateDurationButtons();
+        function setGoal(goal) {
+            calcGoal = goal;
+            ['lose', 'maintain', 'gain'].forEach(g => {
+                const btn = document.getElementById(`btn-goal-${g}`);
+                if (btn) btn.className = g === goal ? PILL_ACTIVE : PILL_INACTIVE;
+            });
+            calculateNutrition();
         }
 
         function setCalcDuration(days) {
             calcDurationDays = days;
-            updateDurationButtons();
+            [1, 3, 7].forEach(d => {
+                const btn = document.getElementById(`btn-dur-${d}`);
+                if (btn) btn.className = d === days ? PILL_ACTIVE : PILL_INACTIVE;
+            });
+            calculateNutrition();
         }
 
-        function updateDurationButtons() {
-            DURATION_OPTIONS.forEach(d => {
-                const btn = document.getElementById(`dur-btn-${d}`);
-                if (btn) btn.className = d === calcDurationDays ? DURATION_BTN_ACTIVE : DURATION_BTN_IDLE;
-            });
-            setText('rec-cta-text', `Masukkan Paket ${durationLabel(calcDurationDays)} ke Keranjang`);
+        function renderCalcFlavorGroup() {
+            const group = document.getElementById('calc-flavor-group');
+            if (!group) return;
+            group.innerHTML = FLAVORS.map(flavor => {
+                const active = flavor === selectedFlavor;
+                return `<button type="button" onclick="setCalcFlavor('${flavor}')" class="${active ? PILL_ACTIVE : PILL_INACTIVE}">${flavor}</button>`;
+            }).join('');
+        }
+
+        function setCalcFlavor(flavor) {
+            selectedFlavor = flavor;
+            renderCalcFlavorGroup();
+            calculateNutrition();
+        }
+
+        function handleCalculateNutrition(event) {
+            event.preventDefault();
+            calculateNutrition();
+            showToast('Perhitungan nutrisi diperbarui!');
+        }
+
+        function getTargetProtein(weight, goal) {
+            const multipliers = { lose: 2.0, maintain: 1.7, gain: 2.0 };
+            return Math.round(weight * (multipliers[goal] || 1.7));
+        }
+
+        function getDailyCalories(weight, height, age, gender, activity, goal) {
+            const offset = gender === 'male' ? 5 : -161;
+            const bmr = (10 * weight) + (6.25 * height) - (5 * age) + offset;
+            const tdee = bmr * activity;
+            const delta = goal === 'lose' ? -350 : (goal === 'gain' ? 300 : 0);
+            return Math.max(1200, Math.round(tdee + delta));
+        }
+
+        function getIdealWeightRange(heightCm) {
+            const h = heightCm / 100;
+            const minKg = Math.round(18.5 * h * h);
+            const maxKg = Math.round(24.9 * h * h);
+            return `${minKg} – ${maxKg}`;
+        }
+
+        function buildFlexiblePortionForProtein(desiredProtein) {
+            const safeTarget = Math.max(1, Number(desiredProtein) || 0);
+            const p100 = findProduct('dada-fillet-100');
+            const p150 = findProduct('dada-fillet-150');
+            const p200 = findProduct('dada-fillet-200');
+
+            let bestPlan = null;
+
+            for (let n200 = 0; n200 <= 5; n200++) {
+                for (let n150 = 0; n150 <= 5; n150++) {
+                    for (let n100 = 0; n100 <= 6; n100++) {
+                        const totalPacks = n200 + n150 + n100;
+                        if (totalPacks === 0) continue;
+
+                        const protein = (n200 * p200.protein) + (n150 * p150.protein) + (n100 * p100.protein);
+                        const diff = Math.abs(protein - safeTarget);
+                        const cost = (n200 * p200.price) + (n150 * p150.price) + (n100 * p100.price);
+
+                        const candidate = {
+                            diff,
+                            totalPacks,
+                            cost,
+                            protein,
+                            items: [
+                                ...(n200 > 0 ? [{ productId: p200.id, dailyQty: n200, product: p200 }] : []),
+                                ...(n150 > 0 ? [{ productId: p150.id, dailyQty: n150, product: p150 }] : []),
+                                ...(n100 > 0 ? [{ productId: p100.id, dailyQty: n100, product: p100 }] : [])
+                            ]
+                        };
+
+                        if (
+                            !bestPlan ||
+                            candidate.diff < bestPlan.diff - 0.01 ||
+                            (Math.abs(candidate.diff - bestPlan.diff) <= 0.01 && candidate.totalPacks < bestPlan.totalPacks) ||
+                            (Math.abs(candidate.diff - bestPlan.diff) <= 0.01 && candidate.totalPacks === bestPlan.totalPacks && candidate.cost < bestPlan.cost)
+                        ) {
+                            bestPlan = candidate;
+                        }
+                    }
+                }
+            }
+
+            return bestPlan || {
+                diff: Math.abs(p200.protein - safeTarget),
+                totalPacks: 1,
+                cost: p200.price,
+                protein: p200.protein,
+                items: [{ productId: p200.id, dailyQty: 1, product: p200 }]
+            };
+        }
+
+        function formatPortionHeading(items) {
+            if (!items || !items.length) return 'Dada Fillet 1× 200g / hari';
+            const parts = items.map(it => `${it.dailyQty}× ${it.product.weight}g`);
+            return `Dada Fillet ${parts.join(' + ')} / hari`;
+        }
+
+        function adjustSupplyPercent(deltaPct) {
+            selectedSupplyPct = Math.max(1, Math.min(100, selectedSupplyPct + deltaPct));
+            const slider = document.getElementById('protein-supply-slider');
+            if (slider) slider.value = selectedSupplyPct;
+            calculateNutrition();
+        }
+
+        function onSupplySliderChange(pctValue) {
+            selectedSupplyPct = Math.max(1, Math.min(100, Number(pctValue) || 1));
+            calculateNutrition();
+        }
+
+        function calculateNutrition() {
+            const age = Math.max(12, Math.min(100, Number(document.getElementById('calc-age').value) || 25));
+            const weight = Math.max(30, Math.min(250, Number(document.getElementById('calc-weight').value) || 65));
+            const height = Math.max(120, Math.min(230, Number(document.getElementById('calc-height').value) || 170));
+            const activity = Number(document.getElementById('calc-activity').value) || 1.55;
+
+            const targetProtein = getTargetProtein(weight, calcGoal);
+            const dailyCalories = getDailyCalories(weight, height, age, calcGender, activity, calcGoal);
+            const idealRange = getIdealWeightRange(height);
+
+            setText('res-protein', `${targetProtein}`);
+            setText('res-calories', dailyCalories.toLocaleString('id-ID'));
+            setText('res-ideal-weight', idealRange);
+
+            const desiredProtein = Math.round((targetProtein * selectedSupplyPct) / 100);
+            const plan = buildFlexiblePortionForProtein(desiredProtein);
+            const actualDailyProtein = Math.round(plan.protein);
+            const actualPct = Math.max(1, Math.min(100, Math.round((actualDailyProtein / Math.max(1, targetProtein)) * 100)));
+            const durText = durationLabel(calcDurationDays);
+
+            recommendedOrder = {
+                items: plan.items.map(it => ({ productId: it.productId, dailyQty: it.dailyQty })),
+                durationDays: calcDurationDays,
+                flavor: selectedFlavor
+            };
+
+            const slider = document.getElementById('protein-supply-slider');
+            if (slider && Number(slider.value) !== selectedSupplyPct) {
+                slider.value = selectedSupplyPct;
+            }
+
+            setText('rec-portion-heading', formatPortionHeading(plan.items));
+            setText('slider-supply-summary', `${selectedSupplyPct}% (target ${desiredProtein}g • porsi ${actualDailyProtein}g)`);
+            setText('rec-daily-protein-summary', `${actualDailyProtein}g (${actualPct}% target)`);
+            setText('rec-flavor-cost-sub', `Varian ${selectedFlavor} • Estimasi ${formatPrice(plan.cost)} / hari`);
+            setText('rec-add-btn-text', `Masukkan Paket ${durText} ke Keranjang`);
         }
 
         function addRecommendedToCart() {
-            if (recommendedItems.length === 0) {
-                showToast('Pilih minimal 1 pack dada ayam terlebih dahulu!', 'warning');
-                return;
-            }
-            recommendedItems.forEach(item => {
-                addToCart(item.productId, item.qty * calcDurationDays, false, selectedFlavor);
+            const durText = durationLabel(recommendedOrder.durationDays);
+            let addedCount = 0;
+
+            recommendedOrder.items.forEach(it => {
+                const totalQty = it.dailyQty * recommendedOrder.durationDays;
+                if (totalQty > 0) {
+                    addToCart(it.productId, totalQty, false, recommendedOrder.flavor);
+                    addedCount += totalQty;
+                }
             });
-            showToast(`Paket custom ${durationLabel(calcDurationDays)} (${selectedFlavor}) masuk keranjang!`);
-            toggleCartDrawer(true);
+
+            showToast(`Paket ${durText} (${addedCount} pack • ${recommendedOrder.flavor}) masuk keranjang!`);
         }
 
-        function setFlavor(flavor) {
-            selectedFlavor = flavor;
-            updateCalcPlanUI();
-        }
-
-        function renderFlavorSelectors() {
-            const calcGroup = document.getElementById('calc-flavor-group');
-            if (calcGroup) {
-                calcGroup.innerHTML = FLAVORS.map(flavor => {
-                    const active = flavor === selectedFlavor;
-                    const cls = active
-                        ? 'py-2.5 px-2 rounded-xl border-2 border-blue-600 bg-blue-600 text-white font-bold text-xs shadow-xs transition-all'
-                        : 'py-2.5 px-2 rounded-xl border-2 border-blue-200 bg-white hover:border-blue-400 text-slate-700 font-bold text-xs transition-all';
-                    return `<button type="button" onclick="setFlavor('${flavor}')" class="${cls}">${flavor}</button>`;
-                }).join('');
-            }
-        }
-
-        // Keranjang Belanja (dipisah berdasarkan ukuran & varian rasa)
+        // ==================== KERANJANG BELANJA ====================
         function addToCart(productId, qty = 1, notify = true, flavor = selectedFlavor) {
             const key = `${productId}__${flavor}`;
             const existing = cart.find(item => item.key === key);
@@ -1304,7 +1341,6 @@
             showToast('Titik Google Maps tersimpan!');
         }
 
-        // Checkout via WhatsApp
         function checkoutWhatsApp() {
             if (cart.length === 0) return;
 
@@ -1361,6 +1397,8 @@
 
             const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
             window.open(waUrl, '_blank', 'noopener,noreferrer');
+            resetCartAndCustomerAfterCheckout();
+            showToast('Pesanan dikirim ke WhatsApp & keranjang di-reset.');
         }
 
         window.addEventListener('storage', e => {
@@ -1379,7 +1417,7 @@
             loadCustomerFieldsFromStorage();
             loadLocationFromStorage();
 
-            renderFlavorSelectors();
+            renderCalcFlavorGroup();
             calculateNutrition();
             updateCartUI();
 
